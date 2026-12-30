@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy New Year 2027 • For You ✨</title>
+  <meta property="og:title" content="✨ Happy New Year 2027, My Love!" />
+  <meta property="og:description" content="Tap to open your interactive New Year surprise with fireworks, love coupons & a sky lantern wish." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --midnight: #090c1a;
+      --velvet: #151430;
+      --plum: #2b1433;
+      --rose: #f472b6;
+      --rose-soft: #fbcfe8;
+      --gold: #f0c969;
+      --gold-light: #fff0b8;
+      --cream: #fff9f2;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      --feed-width: 430px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      background: #050711;
+      color: var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    /* Fireworks & Wish Lantern Canvases */
+    #fwCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    #lanternLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 55;
+      overflow: hidden;
+    }
+
+    .floating-lantern {
+      position: absolute;
+      bottom: -90px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: floatLantern 9s ease-in forwards;
+      filter: drop-shadow(0 0 18px rgba(240, 201, 105, 0.7));
+    }
+
+    .lantern-body {
+      width: 48px;
+      height: 58px;
+      border-radius: 18px 18px 10px 10px;
+      background: radial-gradient(circle at 50% 65%, #fff5c2 0%, #f59e0b 55%, #b45309 100%);
+      border: 1px solid rgba(255, 240, 184, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .lantern-tag {
+      margin-top: 6px;
+      max-width: 150px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(9, 12, 26, 0.85);
+      border: 1px solid rgba(240, 201, 105, 0.5);
+      font-size: 10.5px;
+      color: var(--gold-light);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @keyframes floatLantern {
+      0% { transform: translateY(0) translateX(0) scale(0.9); opacity: 0; }
+      10% { opacity: 1; }
+      50% { transform: translateY(-55vh) translateX(18px) scale(1); }
+      100% { transform: translateY(-120vh) translateX(-14px) scale(0.75); opacity: 0; }
+    }
+
+    /* Main Mobile-First Feed Container */
+    .phone-frame {
+      width: 100%;
+      max-width: var(--feed-width);
+      min-height: 100vh;
+      min-height: 100dvh;
+      position: relative;
+      z-index: 10;
+      background: linear-gradient(180deg, #0b1024 0%, #1b1133 42%, #29122e 78%, #0d1328 100%);
+      overflow-x: hidden;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* Centered IG-style view on laptop/desktop */
+    @media (min-width: 768px) {
+      body {
+        padding: 28px 20px;
+        background: radial-gradient(circle at 20% 20%, rgba(244, 114, 182, 0.2), transparent 45%),
+                    radial-gradient(circle at 80% 75%, rgba(240, 201, 105, 0.18), transparent 45%),
+                    #050711;
+      }
+
+      .phone-frame {
+        min-height: auto;
+        border-radius: 26px;
+        border: 1px solid rgba(240, 201, 105, 0.28);
+        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.04);
+        overflow: hidden;
+      }
+    }
+
+    /* Sticky IG-style Top Header */
+    .ig-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
+      background: rgba(9, 12, 26, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(240, 201, 105, 0.2);
+    }
+
+    .ig-profile { display: flex; align-items: center; gap: 10px; }
+
+    .ig-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose), var(--gold));
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ig-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #0d1022;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    .ig-meta { line-height: 1.2; }
+    .ig-handle { font-size: 13px; font-weight: 600; color: var(--cream); }
+    .ig-loc { font-size: 11px; color: rgba(255, 240, 184, 0.75); }
+
+    .ig-badge {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(244, 114, 182, 0.16);
+      border: 1px solid rgba(244, 114, 182, 0.45);
+      color: var(--rose-soft);
+    }
+
+    /* ================= 1. TAP TO OPEN COVER ================= */
+    .cover {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at center, #231130 0%, #060812 100%);
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    .cover.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .book-card {
+      width: min(90vw, 350px);
+      min-height: min(74dvh, 520px);
+      background: linear-gradient(145deg, #1d1538 0%, #2a1230 55%, #121026 100%);
+      border: 2.5px solid var(--gold);
+      border-radius: 20px;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.78), inset 0 0 0 6px rgba(240, 201, 105, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px 22px;
+      position: relative;
+      cursor: pointer;
+      transform-origin: left center;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+    }
+
+    .cover.opened .book-card {
+      transform: perspective(1200px) rotateY(-105deg) scale(0.95);
+      opacity: 0;
+    }
+
+    .book-card::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px dashed rgba(255, 240, 184, 0.45);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    .corner-star { position: absolute; color: var(--gold-light); font-size: 16px; }
+    .corner-star.tl { top: 20px; left: 22px; }
+    .corner-star.tr { top: 20px; right: 22px; }
+    .corner-star.bl { bottom: 20px; left: 22px; }
+    .corner-star.br { bottom: 20px; right: 22px; }
+
+    .cover-badge {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--rose-soft);
+      margin-bottom: 12px;
+    }
+
+    .cover-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(40px, 11.5vw, 50px);
+      line-height: 1.08;
+      background: linear-gradient(135deg, #fff0b8, #f0c969, #fbcfe8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .cover-sub {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 13px;
+      letter-spacing: 2px;
+      color: var(--cream);
+      margin-bottom: 22px;
+    }
+
+    .cover-orb {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(255, 240, 184, 0.35), rgba(244, 114, 182, 0.15) 60%, transparent 100%);
+      border: 1.5px solid rgba(240, 201, 105, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 26px;
+      color: var(--gold-light);
+      box-shadow: 0 0 36px rgba(244, 114, 182, 0.3);
+      animation: floatOrb 2.8s ease-in-out infinite;
+      margin-bottom: 26px;
+    }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-8px) scale(1.04); }
+    }
+
+    .tap-btn {
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #1c1026;
+      font-weight: 700;
+      font-size: 12.5px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+      animation: pulse 1.9s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    /* ================= 2. HERO ================= */
+    .hero {
+      position: relative;
+      padding: 34px 20px 28px;
+      text-align: center;
+      background: radial-gradient(circle at top, rgba(244, 114, 182, 0.18), transparent 60%);
+      border-bottom: 1px solid rgba(240, 201, 105, 0.25);
+      overflow: hidden;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--rose-soft);
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(46px, 13vw, 56px);
+      line-height: 1.05;
+      color: var(--gold-light);
+      text-shadow: 0 4px 20px rgba(244, 114, 182, 0.35);
+    }
+
+    .hero-year {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 30px;
+      letter-spacing: 6px;
+      background: linear-gradient(90deg, #fff0b8, #f472b6, #f0c969);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 4px 0 12px;
+    }
+
+    .hero-subtitle {
+      font-size: 13.5px;
+      color: rgba(255, 249, 242, 0.88);
+      line-height: 1.6;
+      max-width: 340px;
+      margin: 0 auto 16px;
+    }
+
+    .spark-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(240, 201, 105, 0.55);
+      background: rgba(240, 201, 105, 0.12);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .spark-btn:active { transform: scale(0.96); }
+
+    /* ================= SECTIONS ================= */
+    .section { padding: 24px 18px; }
+
+    .section-title {
+      text-align: center;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 17px;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .section-hint {
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255, 249, 242, 0.7);
+      margin-bottom: 16px;
+    }
+
+    /* ================= 3. PULL TASSEL LOVE NOTE ================= */
+    .scroll-box {
+      background: linear-gradient(165deg, rgba(255, 245, 232, 0.96), rgba(247, 224, 212, 0.96));
+      color: #2b1433;
+      border-radius: 18px;
+      border: 2px solid var(--gold);
+      padding: 22px 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .scroll-content {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+    }
+
+    .scroll-box.revealed .scroll-content { max-height: 540px; opacity: 1; }
+
+    .note-tag {
+      font-size: 10.5px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #9d174d;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .love-letter {
+      font-size: 13px;
+      line-height: 1.65;
+      color: #361938;
+      margin-bottom: 14px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin: 10px 0 6px;
+    }
+
+    .cd-item {
+      background: linear-gradient(145deg, #2b1433, #151430);
+      color: var(--gold-light);
+      padding: 9px 4px;
+      border-radius: 10px;
+    }
+
+    .cd-num { font-size: 18px; font-weight: 700; line-height: 1.1; }
+    .cd-txt { font-size: 10px; text-transform: uppercase; opacity: 0.85; margin-top: 2px; }
+
+    .tassel-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
+      touch-action: none;
+      cursor: grab;
+      padding-top: 4px;
+    }
+
+    .tassel-cord {
+      width: 3px;
+      height: 36px;
+      background: linear-gradient(180deg, #b8860b, #f0c969);
+      border-radius: 2px;
+      transition: height 0.25s ease;
+    }
+
+    .tassel-knob {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #f9a8d4, #be185d);
+      border: 3px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+      animation: bounceKnob 1.8s infinite;
+    }
+
+    .scroll-box.revealed .tassel-area { display: none; }
+    .pull-text { margin-top: 8px; font-size: 12px; font-weight: 600; color: #9d174d; }
+
+    @keyframes bounceKnob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    /* ================= 4. SWIPEABLE 2027 BUCKET LIST ================= */
+    .cards-track {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 6px 4px 14px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .cards-track::-webkit-scrollbar { display: none; }
+
+    .bucket-card {
+      flex: 0 0 80%;
+      scroll-snap-align: center;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(244, 114, 182, 0.08));
+      border: 1px solid rgba(240, 201, 105, 0.4);
+      border-radius: 16px;
+      padding: 20px 18px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .b-emoji { font-size: 28px; margin-bottom: 8px; }
+    .b-title { font-family: 'Cinzel Decorative', serif; font-size: 15px; color: var(--gold-light); margin-bottom: 6px; }
+    .b-desc { font-size: 13px; color: rgba(255, 249, 242, 0.88); line-height: 1.5; }
+
+    /* ================= 5. TAP-TO-FLIP LOVE COUPONS ================= */
+    .coupon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .coupon {
+      perspective: 900px;
+      height: 112px;
+      cursor: pointer;
+    }
+
+    .coupon-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .coupon.flipped .coupon-inner {
+      transform: rotateY(180deg);
+    }
+
+    .coupon-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 14px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .coupon-front {
+      background: linear-gradient(145deg, rgba(240, 201, 105, 0.16), rgba(244, 114, 182, 0.14));
+      border: 1.5px dashed rgba(240, 201, 105, 0.65);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .coupon-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, #f9e7a2, #f4c977);
+      color: #26112b;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.3);
+    }
+
+    .coupon-icon { font-size: 22px; margin-bottom: 4px; }
+
+    /* ================= 6. SKY LANTERN WISH ================= */
+    .wish-card {
+      background: linear-gradient(155deg, rgba(21, 20, 48, 0.9), rgba(43, 20, 51, 0.9));
+      border: 1.5px solid rgba(240, 201, 105, 0.5);
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .wish-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .wish-input {
+      flex: 1;
+      border-radius: 999px;
+      border: 1px solid rgba(240, 201, 105, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--cream);
+      padding: 10px 14px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .wish-input::placeholder { color: rgba(255, 249, 242, 0.5); }
+
+    .wish-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #241028;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .wish-status {
+      min-height: 22px;
+      margin-top: 10px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--rose-soft);
+    }
+
+    .wish-wa-link {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(37, 211, 102, 0.16);
+      border: 1px solid rgba(37, 211, 102, 0.55);
+      color: #bbf7d0;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* ================= 7. RUNAWAY NO CHECKBOX ================= */
+    .rsvp-card {
+      background: linear-gradient(160deg, rgba(190, 24, 93, 0.28), rgba(21, 20, 48, 0.72));
+      border: 1.5px solid rgba(244, 114, 182, 0.55);
+      border-radius: 18px;
+      padding: 22px 16px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .rsvp-arena {
+      position: relative;
+      height: 132px;
+      margin-top: 12px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px dashed rgba(255, 240, 184, 0.35);
+      overflow: hidden;
+    }
+
+    .rsvp-option {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .rsvp-option input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: #ec4899;
+      cursor: pointer;
+    }
+
+    #yesLabel {
+      left: 24%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #26112b;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    #noLabel {
+      left: 62%;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 240, 184, 0.45);
+      color: #ffe4e6;
+      transition: left 0.16s ease-out, top 0.16s ease-out, transform 0.16s ease-out;
+    }
+
+    #noLabel input[type="checkbox"] { pointer-events: none; }
+
+    .rsvp-msg {
+      min-height: 22px;
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold-light);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 16px 20px 38px;
+      font-size: 12px;
+      color: rgba(255, 249, 242, 0.72);
+    }
+
+    .footer strong { color: var(--rose-soft); }
+  </style>
+</head>
+<body>
+  <canvas id="fwCanvas"></canvas>
+  <div id="lanternLayer"></div>
+
+  <!-- 1. TAP TO OPEN COVER -->
+  <div class="cover" id="cover">
+    <div class="book-card" id="openBookBtn" role="button" tabindex="0" aria-label="Open New Year card">
+      <span class="corner-star tl">✦</span>
+      <span class="corner-star tr">✦</span>
+      <span class="corner-star bl">✦</span>
+      <span class="corner-star br">✦</span>
+
+      <div class="cover-badge">✨ For My Favorite Person ✨</div>
+      <div class="cover-title">Happy New Year</div>
+      <div class="cover-sub">A Little Midnight Surprise</div>
+
+      <div class="cover-orb">2027</div>
+
+      <div class="tap-btn">Tap to Open 💌</div>
+    </div>
+  </div>
+
+  <!-- MAIN INSTAGRAM-STYLE CENTERED FEED -->
+  <main class="phone-frame">
+    <header class="ig-header">
+      <div class="ig-profile">
+        <div class="ig-avatar"><div class="ig-avatar-inner">💖</div></div>
+        <div class="ig-meta">
+          <div class="ig-handle">for.my.person</div>
+          <div class="ig-loc">Chapter 2027</div>
+        </div>
+      </div>
+      <span class="ig-badge">01 JAN</span>
+    </header>
+
+    <!-- 2. HERO -->
+    <section class="hero">
+      <div class="hero-eyebrow">New Year • Same Favorite Soul</div>
+      <h1 class="hero-title">Happy New Year</h1>
+      <div class="hero-year">2027</div>
+      <p class="hero-subtitle">
+        Thank you for making 2026 softer, funnier, and infinitely brighter. Here’s to every laugh, late-night talk, and dream waiting for us next.
+      </p>
+      <button class="spark-btn" id="boomBtn" type="button">🎆 Tap for Fireworks</button>
+    </section>
+
+    <!-- 3. PULL TASSEL FOR SECRET LETTER & COUNTDOWN -->
+    <section class="section">
+      <h2 class="section-title">A Note For You</h2>
+      <p class="section-hint">Pull the rose tassel down (or tap it) to unroll your letter 💌</p>
+
+      <div class="scroll-box" id="scrollBox">
+        <div class="scroll-content">
+          <div class="note-tag">💖 To My Person</div>
+          <p class="love-letter">
+            If I could replay one thing from 2026, it would be every ordinary moment that felt unforgettable just because you were in it. For 2027, I actually do have one big resolution—to work hard, make it to IIT Guwahati, and take you there with me so we can walk under those hills and clouds together. Until then, I just want more mornings, more quiet peace, more laughter in the chaos, and a whole lifetime of turning every dream into ours. You’re the reason I want to aim higher, and the only place I ever want to come back to.
+          </p>
+
+          <div class="countdown">
+            <div class="cd-item"><div class="cd-num" id="cdDays">00</div><div class="cd-txt">Days</div></div>
+            <div class="cd-item"><div class="cd-num" id="cdHours">00</div><div class="cd-txt">Hrs</div></div>
+            <div class="cd-item"><div class="cd-num" id="cdMins">00</div><div class="cd-txt">Min</div></div>
+            <div class="cd-item"><div class="cd-num" id="cdSecs">00</div><div class="cd-txt">Sec</div></div>
+          </div>
+          <div class="pull-text" id="cdCaption">Counting down to 2027 together ✨</div>
+        </div>
+
+        <div class="tassel-area" id="tasselArea">
+          <div class="tassel-cord" id="tasselCord"></div>
+          <div class="tassel-knob">🎀</div>
+          <div class="pull-text">Pull Down to Read</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SWIPEABLE 2027 BUCKET LIST -->
+    <section class="section">
+      <h2 class="section-title">Our 2027 Wishlist</h2>
+      <p class="section-hint">Swipe sideways for our next year plans →</p>
+
+      <div class="cards-track">
+        <article class="bucket-card">
+          <div class="b-emoji">🌅☕</div>
+          <div class="b-title">Sunset &amp; Coffee Dates</div>
+          <div class="b-desc">Unplanned evenings, street food stops, warm cups, and zero phone scrolling while we talk.</div>
+        </article>
+
+        <article class="bucket-card">
+          <div class="b-emoji">📸🎞️</div>
+          <div class="b-title">More Candid Photos</div>
+          <div class="b-desc">Less worrying about perfect poses—more goofy selfies, blurry memories, and moments we’ll laugh at later.</div>
+        </article>
+
+        <article class="bucket-card">
+          <div class="b-emoji">🌧️🎶</div>
+          <div class="b-title">Late-Night Drives</div>
+          <div class="b-desc">Windows down, shared playlist on loop, and chasing city lights until midnight.</div>
+        </article>
+
+        <article class="bucket-card">
+          <div class="b-emoji">🏆🤍</div>
+          <div class="b-title">Biggest Cheerleaders</div>
+          <div class="b-desc">Celebrating every small win, surviving the stressful days together, and always having each other's back.</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. TAP-TO-FLIP LOVE COUPONS -->
+    <section class="section">
+      <h2 class="section-title">2027 Love Coupons</h2>
+      <p class="section-hint">Tap any card to flip &amp; claim anytime 🎁</p>
+
+      <div class="coupon-grid">
+        <div class="coupon" onclick="this.classList.toggle('flipped')">
+          <div class="coupon-inner">
+            <div class="coupon-face coupon-front"><div class="coupon-icon">🎟️</div>Coupon #1<br/>Tap to Reveal</div>
+            <div class="coupon-face coupon-back"><div class="coupon-icon">☕</div>Your favorite coffee/dessert date — my treat!</div>
+          </div>
+        </div>
+
+        <div class="coupon" onclick="this.classList.toggle('flipped')">
+          <div class="coupon-inner">
+            <div class="coupon-face coupon-front"><div class="coupon-icon">🎟️</div>Coupon #2<br/>Tap to Reveal</div>
+            <div class="coupon-face coupon-back"><div class="coupon-icon">🎬</div>Movie night where you pick everything!</div>
+          </div>
+        </div>
+
+        <div class="coupon" onclick="this.classList.toggle('flipped')">
+          <div class="coupon-inner">
+            <div class="coupon-face coupon-front"><div class="coupon-icon">🎟️</div>Coupon #3<br/>Tap to Reveal</div>
+            <div class="coupon-face coupon-back"><div class="coupon-icon">🫂</div>Unlimited tight hugs &amp; instant forgiveness pass.</div>
+          </div>
+        </div>
+
+        <div class="coupon" onclick="this.classList.toggle('flipped')">
+          <div class="coupon-inner">
+            <div class="coupon-face coupon-front"><div class="coupon-icon">🎟️</div>Coupon #4<br/>Tap to Reveal</div>
+            <div class="coupon-face coupon-back"><div class="coupon-icon">🛵</div>One spontaneous sunset ride or long walk.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. RELEASE A SKY LANTERN WISH -->
+    <section class="section">
+      <div class="wish-card">
+        <h2 class="section-title">Release a 2027 Wish</h2>
+        <p class="section-hint">Write one wish for us and send it into the sky 🏮</p>
+
+        <div class="wish-row">
+          <input class="wish-input" id="wishInput" type="text" maxlength="40" placeholder="e.g., More trips together..." />
+          <button class="wish-btn" id="wishBtn" type="button">Send ✨</button>
+        </div>
+        <div class="wish-status" id="wishStatus"></div>
+      </div>
+    </section>
+
+    <!-- 7. PLAYFUL RUNAWAY "NO" QUESTION -->
+    <section class="section">
+      <div class="rsvp-card">
+        <h2 class="section-title">One Last Question</h2>
+        <p class="section-hint">Will you stay my favorite person in 2027? 🥺</p>
+
+        <div class="rsvp-arena" id="rsvpArena">
+          <label class="rsvp-option" id="yesLabel">
+            <input type="checkbox" id="yesCheck" />
+            <span>Yes</span>
+          </label>
+
+          <label class="rsvp-option" id="noLabel">
+            <input type="checkbox" id="noCheck" tabindex="-1" aria-disabled="true" />
+            <span>No</span>
+          </label>
+        </div>
+
+        <div class="rsvp-msg" id="rsvpMsg"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Always yours, with all my heart 💖<br />
+      Happy New Year <strong>2027</strong> — from <strong>Sandipan</strong>
+    </footer>
+  </main>
+
+  <script>
+    // 1. Open Cover
+    const cover = document.getElementById('cover');
+    const openBookBtn = document.getElementById('openBookBtn');
+    function openCard() {
+      cover.classList.add('opened');
+      launchSalvo(4);
+    }
+    openBookBtn.addEventListener('click', openCard);
+    openBookBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') openCard();
+    });
+
+    // 2. Pull Tassel
+    const scrollBox = document.getElementById('scrollBox');
+    const tasselArea = document.getElementById('tasselArea');
+    const tasselCord = document.getElementById('tasselCord');
+    let startY = null;
+    let revealed = false;
+
+    function revealNote() {
+      if (revealed) return;
+      revealed = true;
+      scrollBox.classList.add('revealed');
+      launchSalvo(5);
+    }
+
+    tasselArea.addEventListener('pointerdown', (e) => {
+      startY = e.clientY;
+      tasselArea.setPointerCapture(e.pointerId);
+    });
+    tasselArea.addEventListener('pointermove', (e) => {
+      if (startY === null || revealed) return;
+      const diff = Math.max(0, e.clientY - startY);
+      tasselCord.style.height = `${36 + Math.min(diff, 70)}px`;
+      if (diff > 55) revealNote();
+    });
+    tasselArea.addEventListener('pointerup', () => {
+      startY = null;
+      if (!revealed) tasselCord.style.height = '36px';
+    });
+    tasselArea.addEventListener('click', revealNote);
+
+    // 3. Countdown to Jan 1, 2027 00:00 IST
+    const newYear = new Date('2027-01-01T00:00:00+05:30').getTime();
+    function updateCountdown() {
+      const gap = newYear - Date.now();
+      if (gap <= 0) {
+        ['cdDays', 'cdHours', 'cdMins', 'cdSecs'].forEach(id => {
+          document.getElementById(id).textContent = '00';
+        });
+        document.getElementById('cdCaption').textContent = '🎉 It’s 2027! Happy New Year, My Love!';
+        return;
+      }
+      document.getElementById('cdDays').textContent = String(Math.floor(gap / 86400000)).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(Math.floor((gap / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(Math.floor((gap / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(Math.floor((gap / 1000) % 60)).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 4. Sky Lantern Wish -> Pre-filled WhatsApp Send
+    const YOUR_WHATSAPP = "916289196536"; // Replace with your number (no + or spaces)
+    const wishInput = document.getElementById('wishInput');
+    const wishBtn = document.getElementById('wishBtn');
+    const wishStatus = document.getElementById('wishStatus');
+    const lanternLayer = document.getElementById('lanternLayer');
+
+    function releaseLantern() {
+      const text = wishInput.value.trim() || 'Happiness & Us ✨';
+
+      // Floating lantern animation
+      const lantern = document.createElement('div');
+      lantern.className = 'floating-lantern';
+      lantern.style.left = `${15 + Math.random() * 65}%`;
+      lantern.innerHTML = `<div class="lantern-body">✨</div><div class="lantern-tag"></div>`;
+      lantern.querySelector('.lantern-tag').textContent = text;
+      lanternLayer.appendChild(lantern);
+
+      // Build pre-filled WhatsApp link
+      const msg = encodeURIComponent(`My 2027 Wish for us 🏮✨:\n"${text}"`);
+      const waUrl = `https://wa.me/${YOUR_WHATSAPP}?text=${msg}`;
+
+      wishInput.value = '';
+      wishStatus.innerHTML = `🏮 Your wish is floating up to the 2027 sky!<br><a class="wish-wa-link" href="${waUrl}" target="_blank" rel="noopener noreferrer">Send to WhatsApp →</a>`;
+      launchFirework(Math.random() * fwCanvas.width, fwCanvas.height * 0.25);
+
+      setTimeout(() => lantern.remove(), 9200);
+    }
+
+    wishBtn.addEventListener('click', releaseLantern);
+    wishInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') releaseLantern();
+    });
+
+    // 5. Runaway "No" Checkbox
+    const rsvpArena = document.getElementById('rsvpArena');
+    const noLabel = document.getElementById('noLabel');
+    const noCheck = document.getElementById('noCheck');
+    const yesCheck = document.getElementById('yesCheck');
+    const rsvpMsg = document.getElementById('rsvpMsg');
+
+    const teaseLines = [
+      'Nice try, you’re stuck with me 😄',
+      'Error 404: "No" not allowed 💖',
+      'Nope! Hit Yes for your 2027 hugs 🥂',
+      'My heart says only Yes works ✨'
+    ];
+    let teaseIdx = 0;
+
+    function dodgeNo(e) {
+      if (e) e.preventDefault();
+      noCheck.checked = false;
+      const maxX = Math.max(8, rsvpArena.clientWidth - noLabel.offsetWidth - 10);
+      const maxY = Math.max(8, rsvpArena.clientHeight - noLabel.offsetHeight - 10);
+      noLabel.style.transform = 'none';
+      noLabel.style.left = `${8 + Math.random() * (maxX - 8)}px`;
+      noLabel.style.top = `${8 + Math.random() * (maxY - 8)}px`;
+      if (!yesCheck.checked) {
+        rsvpMsg.textContent = teaseLines[teaseIdx % teaseLines.length];
+        teaseIdx += 1;
+      }
+    }
+
+    noLabel.addEventListener('pointerenter', dodgeNo);
+    noLabel.addEventListener('pointerdown', dodgeNo);
+    noLabel.addEventListener('click', dodgeNo);
+
+    yesCheck.addEventListener('change', () => {
+      if (yesCheck.checked) {
+        rsvpMsg.textContent = '💖 Best decision ever. Happy New Year 2027!';
+        noLabel.style.opacity = '0.3';
+        noLabel.style.pointerEvents = 'none';
+        launchSalvo(6);
+      } else {
+        rsvpMsg.textContent = '';
+        noLabel.style.opacity = '1';
+        noLabel.style.pointerEvents = 'auto';
+      }
+    });
+
+    // 6. Fireworks + Starfield Canvas
+    const fwCanvas = document.getElementById('fwCanvas');
+    const ctx = fwCanvas.getContext('2d');
+    let stars = [];
+    let particles = [];
+    const palette = ['#fff0b8', '#f0c969', '#f472b6', '#fbcfe8', '#c4b5fd', '#ffffff'];
+
+    function resizeFw() {
+      fwCanvas.width = window.innerWidth;
+      fwCanvas.height = window.innerHeight;
+      stars = Array.from({ length: 65 }, () => ({
+        x: Math.random() * fwCanvas.width,
+        y: Math.random() * fwCanvas.height,
+        r: Math.random() * 1.5 + 0.4,
+        phase: Math.random() * Math.PI * 2
+      }));
+    }
+
+    function launchFirework(x, y) {
+      const count = 42;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.15;
+        const speed = Math.random() * 3.8 + 1.5;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          size: Math.random() * 2.4 + 1.4
+        });
+      }
+    }
+
+    function launchSalvo(times = 3) {
+      for (let i = 0; i < times; i++) {
+        setTimeout(() => {
+          launchFirework(
+            fwCanvas.width * (0.2 + Math.random() * 0.6),
+            fwCanvas.height * (0.15 + Math.random() * 0.35)
+          );
+        }, i * 280);
+      }
+    }
+
+    document.getElementById('boomBtn').addEventListener('click', () => launchSalvo(4));
+
+    function animate(t) {
+      ctx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+
+      // Twinkling stars
+      for (const s of stars) {
+        const alpha = 0.25 + 0.6 * (0.5 + 0.5 * Math.sin(t * 0.002 + s.phase));
+        ctx.fillStyle = `rgba(255, 240, 184, ${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Firework sparks
+      particles = particles.filter(p => p.alpha > 0.02);
+      for (const p of particles) {
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.04;
+        p.vx *= 0.985;
+        p.alpha -= 0.014;
+      }
+      ctx.globalAlpha = 1;
+
+      requestAnimationFrame(animate);
+    }
+
+    // Gentle occasional firework in the background
+    setInterval(() => {
+      if (cover.classList.contains('opened') && Math.random() > 0.35) {
+        launchFirework(
+          fwCanvas.width * (0.15 + Math.random() * 0.7),
+          fwCanvas.height * (0.12 + Math.random() * 0.3)
+        );
+      }
+    }, 3200);
+
+    window.addEventListener('resize', resizeFw);
+    resizeFw();
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>
